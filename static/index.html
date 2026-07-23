@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mailer Console</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Mailer Console</h1>
+    <div class="header-right">
+      <span id="health-badge" class="badge badge-ok">healthy</span>
+      <a href="/swagger-ui/" target="_blank" class="link-btn">Swagger UI</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Stats -->
+    <section class="stats-grid" id="stats-grid">
+      <div class="card">
+        <div class="card-label">Pending</div>
+        <div class="card-value" id="s-pending">-</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Sent</div>
+        <div class="card-value" id="s-sent">-</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Failed</div>
+        <div class="card-value" id="s-failed">-</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Total</div>
+        <div class="card-value" id="s-total">-</div>
+      </div>
+      <div class="card">
+        <div class="card-label">In Flight</div>
+        <div class="card-value" id="s-inflight">-</div>
+      </div>
+      <div class="card">
+        <div class="card-label">FailDoom</div>
+        <div class="card-value" id="s-faildoom">-</div>
+      </div>
+    </section>
+
+    <!-- Campaign -->
+    <section class="panel">
+      <h2>Campaign</h2>
+      <button id="btn-campaign" onclick="startCampaign()">Start Campaign</button>
+      <span id="campaign-status"></span>
+    </section>
+
+    <!-- Seed -->
+    <section class="panel">
+      <h2>Seed Emails</h2>
+      <form id="seed-form" onsubmit="return seedEmails(event)">
+        <label>Count <input type="number" id="seed-count" value="100" min="1"></label>
+        <label>Domain <input type="text" id="seed-domain" value="test.local"></label>
+        <label>Sender <input type="text" id="seed-sender" value="mailer@localhost"></label>
+        <button type="submit">Seed</button>
+      </form>
+    </section>
+
+    <!-- Test Mail -->
+    <section class="panel">
+      <h2>Send Test Mail</h2>
+      <form id="test-form" onsubmit="return sendTest(event)">
+        <label>To <input type="email" id="test-to" value="bob@test.local" required></label>
+        <label>Subject <input type="text" id="test-subject" value="Test Email" required></label>
+        <label>Body <textarea id="test-body" rows="3" required>Hello from the mailer console!</textarea></label>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
+    <!-- Log -->
+    <section class="panel">
+      <h2>Activity Log</h2>
+      <pre id="log"></pre>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

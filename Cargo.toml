@@ -1,0 +1,20 @@
+[package]
+name = "mailer"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+actix-web = "4"
+dotenvy = "0.15"
+lettre = { version = "0.11", default-features = false, features = ["tokio1", "smtp-transport", "pool", "builder", "hostname"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["sync", "rt", "macros", "rt-multi-thread", "time", "process"] }
+tracing = "0.1"
+tracing-subscriber = "0.3"
+flume = "0.11"
+rusqlite = { version = "0.31", features = ["bundled"] }
+include_dir = { version = "0.7", features = ["glob"] }
+dashmap = "6"
+utoipa = { version = "5", features = ["actix_extras"] }
+utoipa-swagger-ui = { version = "9", features = ["actix-web", "vendored"] }

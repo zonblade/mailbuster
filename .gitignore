@@ -1,0 +1,14 @@
+/target
+/data/
+
+# ML model cache
+.fastembed_cache/
+
+# Workspace tooling artifacts
+[[0]]*
+[[1]]*
+[[2]]*
+
+# Environment files
+.env
+.env.local

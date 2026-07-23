@@ -1,0 +1,35 @@
+services:
+  maildev:
+    image: maildev/maildev:2.1.0
+    container_name: mailer-maildev
+    ports:
+      - "1080:1080"   # inbox UI
+      - "1025:1025"   # SMTP
+    restart: unless-stopped
+
+  mailer:
+    build: .
+    container_name: mailer-app
+    ports:
+      - "8080:8080"
+    environment:
+      HTTP_BIND: "0.0.0.0:8080"
+      HTTP_WORKERS: "4"
+      MAIL_FROM: "mailer@localhost"
+      DATABASE_PATH: "/data/mailer.db"
+      SEED_DOMAIN: "test.local"
+      SEED_COUNT: "1000"
+      WORKER_COUNT: "8"
+      BURST_SIZE: "4000"
+      BURST_PAUSE_MS: "200"
+      MAX_RETRIES: "3"
+      SEND_BACKEND: "sendmail"
+      SENDMAIL_PATH: "/usr/sbin/sendmail"
+    volumes:
+      - mailer-data:/data
+    depends_on:
+      - maildev
+    restart: unless-stopped
+
+volumes:
+  mailer-data:
